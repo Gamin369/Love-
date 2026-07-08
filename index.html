@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Surprise for My Husband</title>
+    <style>
+        /* Royal Red, Black, and Golden Background Combo */
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            background: radial-gradient(circle, #2b0004 20%, #000000 100%); 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            margin: 0; 
+            padding: 20px; 
+            overflow-y: auto; 
+            transition: background 1s;
+        }
+        
+        /* Royal Dark Card with Golden Border & Shadow */
+        .card { 
+            background: linear-gradient(135deg, #1a0002 0%, #0a0a0a 100%); 
+            padding: 40px; 
+            border-radius: 40px; 
+            border: 2px solid #ffd700; 
+            box-shadow: 0 15px 50px rgba(255, 215, 0, 0.15), 0 0 30px rgba(217, 83, 79, 0.3); 
+            text-align: center; 
+            max-width: 550px; 
+            width: 100%;
+            z-index: 10; /* Card ko middle layer mein rakha */
+            position: relative;
+            margin: 20px 0;
+        }
+        
+        /* Golden Text Styling */
+        #heading { 
+            color: #ffd700; 
+            font-size: 32px; 
+            font-weight: bold; 
+            margin-bottom: 20px; 
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+        
+        #typewriter { 
+            color: #ffccd5; 
+            font-size: 18px; 
+            line-height: 1.6; 
+            text-align: left; 
+            white-space: pre-wrap;
+            margin-bottom: 20px;
+        }
+        
+        /* Elegant Velvet Red & Gold Buttons */
+        .btn { 
+            margin: 10px; 
+            padding: 15px 30px; 
+            border: 1px solid #ffd700; 
+            border-radius: 30px; 
+            background: linear-gradient(135deg, #d9534f 0%, #900c3f 100%); 
+            color: #ffd700; 
+            font-weight: bold;
+            cursor: pointer; 
+            font-size: 16px; 
+            box-shadow: 0 5px 15px rgba(217, 83, 79, 0.4);
+            transition: 0.3s; 
+            display: inline-block;
+        }
+        
+        .btn:hover { 
+            background: linear-gradient(135deg, #ffd700 0%, #b8860b 100%); 
+            color: #000;
+            border-color: #fff;
+            transform: scale(1.05); 
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.6);
+        }
+        
+        #next-btn, #proposal-end-section { display: none; }
+        
+        /* Hearts ko card ke bilkul uper lane ke liye z-index max kar diya */
+        .heart { 
+            position: absolute; 
+            color: #ff4d6d; 
+            font-size: 30px; 
+            animation: fly 2s linear infinite; 
+            pointer-events: none; 
+            z-index: 9999; /* Yeh ab sab se uper nazar aayenge */
+        }
+        @keyframes fly { 
+            0% { transform: translateY(100vh) scale(0); opacity: 0; } 
+            50% { opacity: 1; } 
+            100% { transform: translateY(-100vh) scale(1.5); opacity: 0; } 
+        }
+    </style>
+</head>
+<body>
+
+<!-- Background Audio Element with your custom song file name -->
+<audio id="bg-song" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+    <div id="heading">Mera Bacha 🌹</div>
+    <div id="typewriter"></div>
+    
+    <!-- Page 3 Section -->
+    <div id="proposal-end-section">
+        <div id="big-proposal" style="font-size: 34px; font-weight: bold; color: #ffd700; margin: 25px 0; display: none; text-shadow: 0 0 15px #ffd700, 0 0 5px #ff4d6d;">Will You Marry Me? 💍❤️</div>
+        
+        <p style="font-size: 22px; color: #ffccd5; margin-top: 20px;">If you accept me, say YES! ❤️</p>
+        <button class="btn" style="background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%); color: white; border-color: #4CAF50;" onclick="celebrate()">YES 😘</button>
+        <button class="btn" style="background: linear-gradient(135deg, #f44336 0%, #C62828 100%); color: white; border-color: #f44336;" onclick="alert('Please think again! 🥺')">NO</button>
+    </div>
+
+    <button class="btn" id="start-btn" onclick="showStage(1)">Click for Message 💌</button>
+    <button class="btn" id="next-btn" onclick="showStage(2)">Next Surprise! ✨</button>
+</div>
+
+<script>
+    const s1 = "To, My Dear Husband,\n\nWith due respect, I want to express my sincere apology for my mistake. I know you are upset with me, and I truly regret anything that caused you pain. It was never my intention to hurt you. Your silence and sadness have deeply affected me, and I want you to know that my heart belongs only to you... always. 💖\n\nYou are the most beautiful part of my life, my support, my happiness, and my peace. Losing your smile hurts me more than anything. So, I humbly request you... please forgive me. I respect you, I value you, and I love you more than words can ever express. Please accept my apology and give me another chance to make everything right again. I promise to take care of your heart and never let you feel hurt because of me. 🫠❤️♾️";
+    
+    const s2 = "My best partner! 🔟 My Last Breath++ 🌬️ My Everything, My soulmate! 😍 I am a very lucky person to have you in my life. I will never leave your hand in any situation. You are the most special person to me and you deserve all the goodness in this world, my love. 🌍❤️\n\nThank you for being my biggest supporter. I have no words to explain my feelings; you are the story that I never want to end. 💍✨\n\nدنیا میں لوگ تو بہت ہیں پر میرے لیے تیرا ہونا sab kuch hai! tu mile jahan, mera jahan hai wahan. 🌹\n\nMy love, Meri Jaan, Muhabat hay Mujhe apshy bepanah! Awp hmeshaa mere thy, mere hain, or mere hii rahy gyy In Sha Allah. Awp hi mera sab kuchh hoo! 😍🥰\n\nI'M VERY LUCKIEST PERSON TO HAVE YOU IN MY LIFEEEE ALHUMDULILAH! 🤲💖\n\nمیں her cheez manage kar loon gi, bas hamari muhabbat mein shamil kabhi koi teesra na ho! 🚫❤️\n\nmujhe yeh nahi pata ke zindagi kitni badi hai, magar jitni bhi badi hai, is mein aap ki ahmiyat sab se badi hai. 👑\n\nI CAN'T AFFORD TO SHARE YOU WITH ANYONE ELSE! You are mine and always mine. MERI JAAAN ~ ILYSM MY PRINCE! 🤴💕\n\nMy Heart, My Everything, Mah Sakoon, I Love You! ♾️✨💖";
+    
+    const s3 = "You know naww Mein kitna Piyar Karti Hoon ap sy! Meri jaan ho ap ❤️🫀😘\nMera sakoon 💕🙈\nMeri Zindagi 🫂💋\nMera Bacha 😘🙈\nMeri Lifeline 💓💋\nMera Soulmate 😍🥵\nMeri Kul Kainat 💗❤️‍🔥\n\nI want to say Something 🥺🙈\nHamid I love You ❤️🙈\nI love you Hamid ❤️‍🔥💗\n\nKiya tumhein Mera sath Qabool ha 🫣❤️🫂🥺";
+
+    function showStage(s) {
+        // First click par song play karne ke liye code
+        if(s == 1) {
+            let music = document.getElementById('bg-song');
+            music.play().catch(e => console.log("Audio play allowed on user interaction"));
+        }
+
+        document.getElementById('start-btn').style.display = 'none';
+        document.getElementById('next-btn').style.display = 'none';
+        document.getElementById('proposal-end-section').style.display = 'none';
+        
+        let container = document.getElementById('typewriter');
+        container.innerHTML = "";
+        
+        let text = (s == 1) ? s1 : (s == 2) ? s2 : s3;
+        if(s == 2) { document.getElementById('heading').innerHTML = "Mera piyara bacha 💖"; }
+        if(s == 3) { document.getElementById('heading').innerHTML = "A Special Question 💍"; }
+
+        let i = 0;
+        function type() {
+            if(i < text.length) { 
+                container.innerHTML += text.charAt(i); 
+                i++; 
+                setTimeout(type, 20); 
+                window.scrollTo(0, document.body.scrollHeight);
+            }
+            else {
+                if(s == 1) {
+                    document.getElementById('next-btn').style.display = 'inline-block';
+                    document.getElementById('next-btn').innerHTML = "Next Surprise! ✨";
+                    document.getElementById('next-btn').onclick = () => showStage(2);
+                }
+                if(s == 2) {
+                    document.getElementById('next-btn').style.display = 'inline-block';
+                    document.getElementById('next-btn').innerHTML = "Final Surprise! ✨";
+                    document.getElementById('next-btn').onclick = () => showStage(3);
+                }
+                if(s == 3) { 
+                    document.getElementById('proposal-end-section').style.display = 'block';
+                    document.getElementById('big-proposal').style.display = 'block'; 
+                }
+                window.scrollTo(0, document.body.scrollHeight);
+            }
+        }
+        type();
+    }
+    
+    function celebrate() {
+        document.body.style.background = "radial-gradient(circle, #4a000b 0%, #1a0002 100%)";
+        for(let i=0; i<100; i++) { 
+            let h = document.createElement('div'); 
+            h.className='heart'; 
+            h.innerHTML='❤️';
+            h.style.left = Math.random()*100 + 'vw'; 
+            h.style.animationDuration = (Math.random()*1.5 + 1) + 's'; 
+            document.body.appendChild(h);
+        }
+        setTimeout(() => { alert("I LOVE YOU SO MUCH MY BACHA! ❤️💍♾️"); }, 500);
+    }
+</script>
+</body>
+</html>
